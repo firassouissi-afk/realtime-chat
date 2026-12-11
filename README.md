@@ -22,6 +22,8 @@ python -m pip install -r requirements.txt
 
 Run `python main.py`, open `client.html`, and connect using `ws://127.0.0.1:8765/?room=lobby&user=alice`.
 
+The server binds to loopback only. A sent message is displayed to connections sharing the same room.
+
 ## How it works
 
 Each active connection is registered in a room set. Incoming messages are prefixed with the username and broadcast to the room's current connections.
@@ -29,9 +31,11 @@ Each active connection is registered in a room set. Incoming messages are prefix
 ## Project structure
 
 ```text
-main.py
-client.html
-tests/
+10-realtime-chat/
+├── main.py
+├── client.html
+└── tests/
+    └── test_rooms.py
 ```
 
 ## Running the tests
