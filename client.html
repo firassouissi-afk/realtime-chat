@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realtime Chat</title>
+<h1>Realtime Chat</h1>
+<form id="connect"><input id="user" placeholder="Username" required><input id="room" value="lobby" required><button>Connect</button></form>
+<pre id="messages"></pre>
+<form id="send"><input id="text" placeholder="Message" required><button>Send</button></form>
+<script>
+let socket;
+const output = document.querySelector("#messages");
+document.querySelector("#connect").onsubmit = (event) => {
+  event.preventDefault();
+  const query = new URLSearchParams({user: document.querySelector("#user").value, room: document.querySelector("#room").value});
+  socket = new WebSocket(`ws://127.0.0.1:8765/?${query}`);
+  socket.onmessage = (message) => { output.textContent += `${message.data}\n`; };
+};
+document.querySelector("#send").onsubmit = (event) => {
+  event.preventDefault();
+  if (socket && socket.readyState === WebSocket.OPEN) socket.send(document.querySelector("#text").value);
+};
+</script>
+</html>
